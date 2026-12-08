@@ -160,7 +160,7 @@ export default function Game() {
     return { text: "", marks: null };
   });
   const activeRow = state.status === "playing" ? state.guesses.length : -1;
-  const tileSize = `min(3.6rem, calc((100vw - 4.5rem - ${(len - 1) * 0.375}rem) / ${len}), calc((100dvh - 25rem) / 6))`;
+  const tileSize = `min(3.6rem, calc((100vw - 4.5rem - ${(len - 1) * 0.375}rem) / ${len}), calc((100dvh - 26.5rem) / 6))`;
 
   return (
     <div className="mx-auto flex w-full max-w-xl flex-1 flex-col px-4 pb-3">
@@ -220,6 +220,18 @@ export default function Game() {
       </main>
 
       <Keyboard marks={keyMarks} onKey={press} />
+
+      <footer className="pt-2 text-center font-mono text-[11px] text-muted">
+        built by{" "}
+        <a
+          href="https://eldaly.me"
+          target="_blank"
+          rel="noopener"
+          className="text-fg/80 underline decoration-line underline-offset-4 transition hover:text-accent hover:decoration-accent"
+        >
+          eldaly.me
+        </a>
+      </footer>
 
       {toast && (
         <div className="pointer-events-none fixed inset-x-0 top-20 z-50 flex justify-center">
